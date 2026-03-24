@@ -4,7 +4,8 @@
 
 ## SUMMARY: The project aims to simulate the physical behavior and realistic rendering of a cloth in non-uniform space using a mass-spring model (or Position-Based Dynamics).
 
-## BACKGROUND: The simulation of a cloth will require the calculation of physical forces and positional updates of up to millions of interconnected particles on our cloth. Additionally, our cloth simulation will take place on irregular spaces and surfaces, meaning that we will also have to have robust collision detection. Simulation accounting for both collision and cloth dynamics at higher frame rates will require that our calculations be done incredibly quickly and precisely to create accurate cloth simulations. 
+## BACKGROUND: 
+The simulation of a cloth will require the calculation of physical forces and positional updates of up to millions of interconnected particles on our cloth. Additionally, our cloth simulation will take place on irregular spaces and surfaces, meaning that we will also have to have robust collision detection. Simulation accounting for both collision and cloth dynamics at higher frame rates will require that our calculations be done incredibly quickly and precisely to create accurate cloth simulations. 
 
 ## CHALLENGES: 
 ### Synchronization
