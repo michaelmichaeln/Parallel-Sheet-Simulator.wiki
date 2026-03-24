@@ -1,1 +1,2 @@
-Welcome to the Parallel-Sheet-Simulator wiki!
+# Parallel CUDA Sheet Simulator
+
