@@ -10,12 +10,15 @@ The simulation of a cloth will require the calculation of physical forces and po
 
 ## CHALLENGES: 
 
+
 ### Synchronization
 Interdependencies will heavily constrain the workload in our simulation. In a mass-spring model, multiple nodes connect in a mesh that defines the cloth. If we assign threads to compute spring forces, multiple threads will inevitably attempt to write to the same particle's memory address simultaneously. Resolving these race conditions without bottlenecking the simulation will be a large challenge.
 
 ### Memory Access and Locality
+While there is inherent spatial locality in the cloth grid, achieving optimal memory bandwidth on a GPU requires structuring our data and access patterns carefully to avoid unnecessary cache contention and conflicts.
 
-### Divergent Execution
+### Execution Divergence
+While the basic physics integration step is relatively uniform, the collision detection phase introduces massive execution divergence. Threads processing particles in free-fall will require very few instructions. This causes severe warp divergence on the GPU, leaving many cores idle while waiting for the complex collision branches to resolve.
 
 ## RESOURCES:
 
