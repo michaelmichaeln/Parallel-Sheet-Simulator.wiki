@@ -24,6 +24,15 @@ While the basic physics integration step is relatively uniform, the collision de
 
 ## GOALS AND DELIVERABLES:
 
-## PLATFORM CHOICE: CUDA
+## PLATFORM CHOICE: 
+
+### HARDWARE: NVIDIA GPUs
+A cloth simulation consisting of thousands to millions of interconnected particles possesses massive inherent data parallelism. At every time step, the same physical integration equations must be applied to every single node in the system. An NVIDIA GPU's SIMT architecture would perfectly take advantage of this highly parallel workload via hyperthreading.
+
+### SOFTWARE: CUDA
+
+Explicit Memory Control: As established, this workload is heavily memory-bound due to the need to fetch neighboring particle data to compute spring forces. CUDA provides low-level, explicit control over the GPU's memory hierarchy. It allows me to utilize fast, on-chip Shared Memory to cache particle positions within a thread block, drastically reducing the number of slow Global Memory reads required. It also allows for the precise structuring of data to ensure memory coalescing.
+
+Fine-Grained Synchronization: Overcoming the race conditions inherent in a highly connected mass-spring system requires precise thread coordination. CUDA offers necessary primitives—such as atomic operations, thread block barriers (__syncthreads()), and warp-level shuffle instructions—that are essential for implementing safe, lock-free parallel reductions and scatter/gather routines without crippling performance.
 
 ## SCHEDULE:
