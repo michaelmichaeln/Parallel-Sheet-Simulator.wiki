@@ -1,7 +1,5 @@
 # Parallel CUDA Sheet Simulator
 
-## URL: https://github.com/michaelmichaeln/Parallel-Sheet-Simulator/wiki
-
 ## SUMMARY: The project aims to simulate the physical behavior and realistic rendering of a cloth in non-uniform space using a mass-spring model (or Position-Based Dynamics).
 
 ## BACKGROUND: 
