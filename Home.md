@@ -1,6 +1,9 @@
-# Parallel CUDA Sheet Simulator
+# Parallel CUDA Sheet Simulator, Ankita Kundu & Michael Nguyen
 
-## SUMMARY: The project aims to simulate the physical behavior and realistic rendering of a cloth in non-uniform space using a mass-spring model (or Position-Based Dynamics).
+
+
+## SUMMARY: 
+The project aims to simulate the physical behavior and realistic rendering of a cloth in non-uniform space using a mass-spring model (or Position-Based Dynamics).
 
 ## BACKGROUND: 
 We are implementing a physics-based cloth simulation, where the cloth is modeled as a 2D grid of particles connected by springs to represent the structural and bending constraints of a physical sheet. Each particle has mass and thus is influenced by forces such as gravity and air resistance. At each timestep, the system will compute the force on every particle, update velocities and positions and ensure that constraints are being enforced, such as collisions with external objects. 
