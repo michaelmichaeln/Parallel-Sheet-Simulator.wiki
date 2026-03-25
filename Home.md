@@ -11,24 +11,34 @@ The most compute-intensive portion of this application will be the per-timestep 
 
 The way we want to use data parallelism is mainly by partitioning the particle grid and distributing each portion to a thread, allowing each thread to compute the forces and positions of a set of particles independently. Some challenges will be figuring out exactly how large to make this particle grid, as there is a tradeoff between the time that a thread spends computing and how long synchronization stalls take up in the overall program run time. The high level pseudocode (for now) is as follows: 
 
-`for each timestep:`
-	`parallel over each particle: `
-`compute external forces (gravity, wind)`
-`parallel over each particle:`
-	`get spring forces, accumulate forces on connected particles `
 
-`sync `
 
-`parallel over each particle:`
-	`compute velocity and position `
+for each timestep:
+    // 1. External Forces (Embarrassingly Parallel)
+    parallel over each particle: 
+        compute external forces (gravity, wind)
+        apply to particle acceleration
 
-`sync `
+    // 2. Internal Spring Forces (The "Scatter" Challenge)
+    // NOTE: To avoid atomic operations, parallelize over SPRINGS instead of particles.
+    parallel over each spring:
+        compute force based on distance between particle A and B
+        accumulate force on A and B (requires atomicAdd in CUDA)
 
-`parallel over each constraint (ex: springs or collisions)`
-	`enforce constraint (more ambiguous, depending on what there is to 	`
-	`do)`
+    sync
 
-`sync `
+    // 3. Integration (Update State)
+    parallel over each particle:
+        compute new velocity and position (e.g., Euler or Verlet integration)
+
+    sync
+
+    // 4. Constraint Enforcement (Position-Based Dynamics)
+    // This often requires multiple iterations for stability
+    for 1 to N_iterations:
+        parallel over each constraint:
+            solve distance or collision constraint
+        sync
 
 
 
