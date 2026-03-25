@@ -12,7 +12,7 @@ The most compute-intensive portion of this application will be the per-timestep 
 The way we want to use data parallelism is mainly by partitioning the particle grid and distributing each portion to a thread, allowing each thread to compute the forces and positions of a set of particles independently. Some challenges will be figuring out exactly how large to make this particle grid, as there is a tradeoff between the time that a thread spends computing and how long synchronization stalls take up in the overall program run time. The high level pseudocode (for now) is as follows: 
 
 
-
+'
 for each timestep:
     // 1. External Forces (Embarrassingly Parallel)
     parallel over each particle: 
@@ -39,7 +39,7 @@ for each timestep:
         parallel over each constraint:
             solve distance or collision constraint
         sync
-
+'
 
 
 
