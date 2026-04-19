@@ -87,9 +87,9 @@ Fine-Grained Synchronization: Overcoming the race conditions inherent in a highl
 ## SCHEDULE:
 
 
-Week 1 (Mar 25 - Mar 31):
-* Finalize project design, basic architecture, and idea for program pseudocode. Set up codebase, github. 
-Week 2 (Apr 1 - Apr 7):
+~~Week 1 (Mar 25 - Mar 31):~~
+~~* Finalize project design, basic architecture, and idea for program pseudocode. Set up codebase, github. 
+Week 2 (Apr 1 - Apr 7):~~
 * Implement the sequential version of simulation with gravity and simple spring forces, and decide the surface that the cloth should initially fall onto. Create visualization tool for both sequential and parallel versions. 
 Week 3 (Apr 8 - Apr 14):
 * Identify bottlenecks in the sequential version and record. Implement an initial parallel version, ensure correctness and resolve the major race conditions. Collect the preliminary performance results, plan for other sections of optimization, and prepare the milestone report. 
